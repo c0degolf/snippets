@@ -1,19 +1,5 @@
-// lms 퀴즈가 LaTeX로 작성된 경우 LaTeX raw text를 모두 파싱
-// LLM prompt: 이 배열은 퀴즈 문제와 보기 5개, 총 n문제로 (1+5)*n개의 LaTeX raw임. 문제 k번에 필요한 사진은 k.png로 제공됨. array.len == 6*n인지 확인하고, 모든 문제를 풀것
-
-// 1. id가 MathJax-Element로 시작하는 모든 script 태그 또는 특정 class/tag 추출
-const mathjaxElements = document.querySelectorAll('script[type^="math/tex"]');
-
-// 2. 각 요소의 textContent를 배열로 수집
-const mathTexts = Array.from(mathjaxElements).map(el => el.textContent.trim());
-
-// 콘솔에 결과 출력
-console.log(mathTexts);
-
-
-// 정답 배열 auto select
 (() => {
-  const answers = [5, 3, 5, 1, 4, 5, 2, 3, 5, 2, 5, 5, 3, 5, 5, 4, 3, 1, 2, 4, 1, 2, 5, 2];
+  const answers = []; // 실행 전에 문제 순서대로 보기 번호를 입력하세요.
 
   // 페이지에 나타나는 순서대로 문제별 라디오 버튼 수집
   const groups = [...document.querySelectorAll(".answers")]

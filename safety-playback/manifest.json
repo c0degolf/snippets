@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "고려대 안전교육 연속 재생",
+  "version": "1.5.0",
+  "description": "선택한 연도의 미수강 안전교육 동영상을 목록 순서대로 엽니다.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://safe.korea.ac.kr/ushm/edu/*",
+        "https://sjsafe.korea.ac.kr/ushm/edu/*",
+        "https://kumcsafety.korea.ac.kr/ushm/edu/*"
+      ],
+      "js": [
+        "playback.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "안전교육 연속 재생",
+    "default_popup": "popup.html"
+  }
+}
