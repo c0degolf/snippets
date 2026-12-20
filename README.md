@@ -1,13 +1,24 @@
 # 고려대학교 스니펫
 
-고려대학교 LMS의 수식 추출과 보기 선택, Word의 LaTeX 수식 변환, 안전교육 동영상 연속 재생에 쓰는 도구 모음입니다.
+고려대학교 학사 수강소감 제출, LMS 퀴즈의 수식 추출과 보기 선택, Word의 LaTeX 수식 변환, 안전교육 동영상 연속 재생에 쓰는 도구 모음입니다.
 
 | 경로 | 기능 |
 | --- | --- |
+| [ams/submit-course-evaluations.js](ams/submit-course-evaluations.js) | 학사 수강소감 객관식 응답 선택과 일괄 제출 |
 | [lms/extract-latex.js](lms/extract-latex.js) | LMS 페이지에서 MathJax의 TeX 원문 추출 |
 | [lms/select-answers.js](lms/select-answers.js) | 지정한 번호의 객관식 보기 선택 |
 | [word/ConvertLatexToEquations.bas](word/ConvertLatexToEquations.bas) | Word 문서 안의 LaTeX 표기를 Word 수식으로 변환 |
 | [safety-playback/](safety-playback/) | 안전교육 사이트의 미수강 동영상 연속 재생 |
+
+## 학사 수강소감 제출
+
+1. Chrome 또는 Edge에서 고려대학교 학사에 로그인하고 **수강소감제출** 화면을 엽니다.
+2. 개발자 도구의 **콘솔**에 [submit-course-evaluations.js](ams/submit-course-evaluations.js)의 전체 내용을 붙여넣고 실행합니다.
+3. 입력창에 `3`을 입력하면 한 과목의 객관식에 3번을 선택한 상태로 설문을 보여줍니다. `3 제출`을 입력하면 목록에서 `작성`으로 표시된 모든 과목의 객관식에 3번을 선택하고 제출합니다. 1~5 중 다른 번호도 사용할 수 있습니다.
+
+스크립트는 `작성` 알림을 닫고 해당 과목 설문이 열리면 진행합니다. 제출 후 목록에서 `수정` 또는 `입력완료`를 확인한 뒤 다음 과목으로 넘어갑니다. 오류가 발생하면 콘솔에 완료 건수와 오류 내용을 표시합니다. 다시 실행하면 현재 `작성`으로 표시된 과목을 처리합니다.
+
+다른 창을 사용하는 동안 브라우저가 화면 갱신을 멈추면 타이머로 갱신을 이어갑니다.
 
 ## LMS 퀴즈
 
